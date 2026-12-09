@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#192321"><meta name="robots" content="noindex,nofollow">
+<title>План потолка · Демо Романа</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner">
+<div class="brand"><span aria-hidden="true" class="brand-mark"></span><span>План потолка</span></div>
+<nav aria-label="Режим просмотра"><button type="button" id="nav-project" aria-pressed="true">Проект</button><button type="button" id="nav-desk" aria-pressed="false">Кабинет менеджера</button></nav>
+<span class="attribution" id="attribution">Демо Романа</span>
+</div></header>
+<main id="customer">
+<section class="hero"><div class="hero-image" aria-hidden="true"></div><div class="wrap hero-inner"><div>
+<div class="hero-label">Калькулятор натяжных потолков</div>
+<h1>Свет и форма<br>вашего потолка</h1>
+<p>Соберите потолок для одной комнаты или всей квартиры. На плане — свет, в смете — площадь и стоимость полотна.</p>
+<a class="hero-cta" href="#studio">Собрать проект</a> <a class="feedback-hero" href="#feedback">Запросить обратную связь</a>
+</div></div></section>
+<div class="wrap">
+<section class="studio" id="studio" aria-labelledby="studio-title">
+<div class="section-title"><div><h2 id="studio-title">Планировщик</h2><p>Настройте каждую комнату отдельно.</p></div><button type="button" id="add-room" class="outlined">＋ Добавить комнату</button></div>
+<div id="room-tabs" aria-label="Комнаты" class="room-tabs"></div>
+<div class="studio-grid">
+<div class="editor panel">
+<nav class="steps" aria-label="Параметры комнаты"><button type="button" data-step="geometry" aria-pressed="true">Геометрия</button><button type="button" data-step="fabric" aria-pressed="false">Полотно</button><button type="button" data-step="light" aria-pressed="false">Освещение</button></nav>
+<div class="editor-body">
+<div id="pane-geometry">
+<label class="label" for="room-name">Помещение</label>
+<div class="select-box"><select id="room-name"><option>Гостиная</option><option>Спальня</option><option>Кухня</option><option>Детская</option><option>Прихожая</option><option>Кабинет</option><option>Ванная</option><option>Комната</option></select></div>
+<fieldset><legend>Размеры комнаты</legend><div class="field-pair"><label>Длина<div class="measure"><input id="length" inputmode="decimal" type="text" autocomplete="off" aria-describedby="dims-error"><span>м</span></div></label><label>Ширина<div class="measure"><input id="width" inputmode="decimal" type="text" autocomplete="off" aria-describedby="dims-error"><span>м</span></div></label></div></fieldset>
+<details class="advanced"><summary>Геометрия, высота и основание</summary><div class="advanced-body">
+<label class="label">Форма комнаты<div class="select-box"><select id="shape"><option value="rect">Прямоугольная</option><option value="el">Г-образная, с вырезом в углу</option></select></div></label>
+<div class="field-pair" id="cut-inputs" hidden><label>Длина выреза, м<input id="cutL" class="numeric" inputmode="decimal"></label><label>Ширина выреза, м<input id="cutW" class="numeric" inputmode="decimal"></label></div><div class="field-pair"><label>Высота, м<input id="height" class="numeric" inputmode="decimal"></label><label>Доп. углы<input id="extra" type="number" class="numeric" min="0" max="50" step="1"></label></div>
+<label class="label">Основание для крепления<div class="select-box"><select id="wall"><option>Бетон или кирпич</option><option>Гипсокартон</option><option>Плитка</option><option>Дерево</option><option>Уточнить на замере</option></select></div></label>
+</div></details>
+<button type="button" class="text-action" data-next="fabric">Выбрать полотно</button>
+</div>
+<div id="pane-fabric" hidden>
+<label class="label">Материал и исполнение<div class="select-box"><select id="material"><option value="standard">Стандартное полотно по прайсу</option><option value="textile">Тканевое полотно</option><option value="print">Полотно с фотопечатью</option><option value="translucent">Светопрозрачное полотно</option></select></div></label>
+<div id="standard-fabric" style="margin-top:14px">
+<fieldset><legend>Фактура</legend><div class="finish-options" id="finish-options"></div></fieldset>
+<div class="field-pair choices"><label class="label">Цвет<div class="select-box"><select id="color"><option value="white">Белый</option><option value="colored">Цветной</option></select></div></label><label class="label">Ширина полотна<div class="select-box"><select id="roll"><option value="320">320 см</option><option value="200">200 см</option></select></div></label></div>
+</div><div class="rate-display"><span>Базовая ставка</span><b id="room-rate"></b></div>
+<details class="advanced"><summary>Профиль, уровни и карнизы</summary><div class="advanced-body">
+<label class="label">Примыкание к стене<div class="select-box"><select id="edge"><option>Классическое</option><option>Теневой профиль</option><option>Парящий профиль</option><option>Бесщелевой профиль</option></select></div></label>
+<div class="field-pair"><label>Уровней<select id="levels" class="numeric"><option>1</option><option>2</option><option>3</option></select></label><label>Ниша карниза, м<input class="numeric" id="cornice" inputmode="decimal"></label></div>
+<label class="check"><input id="tape" type="checkbox"> Маскировочная лента по периметру</label>
+</div></details><p class="note">Раскладку полотна и расположение швов уточнит замерщик.</p>
+<button type="button" class="text-action" data-next="light">Добавить освещение</button>
+</div>
+<div id="pane-light" hidden>
+<div id="counters"></div>
+<label class="label layout-label">Расположение точек<div class="select-box"><select id="layout"><option value="grid">Равномерно</option><option value="edge">По периметру</option></select></div></label>
+<details class="advanced"><summary>Треки, подсветка и дополнительные работы</summary><div class="advanced-body"><div class="field-pair"><label>Трек, м<input class="numeric" id="track" inputmode="decimal"></label><label>Подсветка, м<input class="numeric" id="strip" inputmode="decimal"></label></div>
+<label class="check"><input type="checkbox" id="dismantle"> Демонтаж прежнего потолка</label>
+<label class="check"><input type="checkbox" id="furniture"> Нужна защита или перестановка мебели</label>
+<label class="label">Другие особенности<textarea id="remarks" rows="2" maxlength="300" placeholder="Например, вентиляционная решётка у окна"></textarea></label></div></details>
+<p class="note">Количество светильников и обводов войдёт в заявку. Стоимость этих работ уточнит менеджер.</p>
+</div>
+<p id="dims-error" class="error" role="status" hidden></p><button id="remove-room" type="button" class="remove" hidden>Убрать эту комнату</button></div></div>
+<section class="drawing panel" aria-labelledby="drawing-title"><div class="drawing-top"><h3 id="drawing-title">План освещения</h3><span id="plan-room"></span></div>
+<div class="canvas-box"><canvas id="plan" aria-label="Схема выбранной комнаты"></canvas></div>
+<div class="drawing-bottom"><div class="legend"><span><i class="dot-symbol"></i>Светильник</span><span><i class="cross-symbol">×</i>Люстра</span></div><span id="perimeter"></span></div></section>
+</div>
+</section>
+<details class="project-details"><summary>Условия выезда и монтажа</summary><div class="advanced-body project-options">
+<label class="label">Где находится объект<div class="select-box"><select id="travel"><option value="city">В городе</option><option value="outside">За городом</option></select></div></label>
+<label class="label" id="km-field" hidden>От границы города, км<input class="numeric" id="km" inputmode="decimal" placeholder="Если известно"></label>
+<label class="label">Доступ к объекту<div class="select-box"><select id="access"><option>Обычный доступ</option><option>Пропускной режим</option><option>Подъём без лифта</option><option>Ограничена парковка</option></select></div></label>
+<label class="label">Срок и время работ<div class="select-box"><select id="timing"><option>По согласованию</option><option>Срочный монтаж</option><option>Только вечером</option><option>Только в выходные</option></select></div></label>
+<p class="note">Транспортные и организационные доплаты согласуются для всего объекта.</p><p class="error" id="km-error" hidden>Укажите расстояние от 0 до 5 000 км или оставьте поле пустым.</p></div></details>
+<section class="estimate" aria-labelledby="estimate-title">
+<div class="estimate-main"><div class="heading-row"><h2 id="estimate-title">Смета проекта</h2><span id="scope"></span></div><div id="line-items"></div><details class="advanced" id="all-manual"><summary>Работы для индивидуальной оценки</summary><div id="manual-items" class="advanced-body"></div></details><p class="estimate-note">Показаны базовые ставки до скидок. Работы по освещению и обводам в эту сумму не включены. Окончательную цену компания подтверждает после замера.</p></div>
+<div class="estimate-total"><div id="subtotal-label">По базовым ставкам</div><output id="total" aria-live="polite">6 000 ₽</output><button class="primary" type="button" id="create">Создать демозаявку</button><small>Сохранится в кабинете этого браузера.</small><a class="discuss" href="#feedback" data-attach-estimate>Запросить обратную связь</a></div>
+</section>
+<section class="reference"><div><div class="kicker">Пример из прайса Potolki-House</div><h2>Гостиная под ключ</h2><p>20 м², белый матовый потолок, четыре угла, одна люстра и четыре светильника. Без обводов труб и маскировочной ленты.</p></div><div class="reference-price"><strong>15 600 ₽</strong><span>Ориентир для этой комплектации до скидок и дополнительных работ.</span><a href="https://www.potolki-house.ru/natyazhnye-potolki/primenenie-natyazhnyh-potolkov/natyazhnye-potolki-v-gostinnoy/" target="_blank" rel="noopener">Посмотреть расчёт компании</a></div></section>
+</div></main>
+<main id="manager" class="wrap manager" hidden>
+<div class="section-title"><div><div class="kicker">Проекты потолков</div><h1>Кабинет менеджера</h1><p>Состав комнат, смета и список работ к замеру.</p></div><button type="button" class="outlined" id="back-project">К планировщику</button></div>
+<div id="storage-note" class="note" hidden></div><div class="manager-grid"><aside class="requests panel"><h2>Заявки</h2><div id="requests"></div></aside><article id="ticket" class="ticket panel"></article></div>
+</main>
+<footer><div class="wrap foot-inner"><span id="signature">Демо Романа</span><nav aria-label="Источники"><a href="#feedback">Запросить обратную связь</a><a href="https://www.potolki-house.ru/natyazhnye-potolki-ceny/" target="_blank" rel="noopener">Тарифы Potolki-House</a><a href="https://www.potolki-house.ru/home/kalkulyator-cen-natyazhnyh-potolkov/" target="_blank" rel="noopener">Параметры замера</a></nav></div></footer>
+<div class="sr" id="announcement" role="status" aria-live="polite"></div>
+<script src="feedback.js" defer></script></body></html>

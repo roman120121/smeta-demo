@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ed">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Химчистка мягкой мебели · Демо Романа</title>
+  <link rel="preload" as="image" href="assets/hero.webp" imagesrcset="assets/hero-768.webp 768w, assets/hero.webp 1536w" imagesizes="(max-width:730px) 100vw, 53vw">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="identity" href="#calc" id="home-link" aria-label="Уход за мебелью, на главную">
+        <span class="maker-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Уход за мебелью</span>
+      </a>
+      <nav class="nav" aria-label="Разделы демо">
+        <a href="#calc" id="nav-calc" aria-current="page">Калькулятор</a>
+        <a href="#manager" id="nav-manager">Кабинет менеджера <span id="nav-count" class="nav-count" hidden></span></a>
+        <a href="#feedback">Пример обратной связи</a>
+      </nav>
+      <span class="maker" id="maker">Демо Романа</span>
+    </div>
+  </header>
+
+  <main id="content">
+    <div id="view-calc">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="overline"><span class="fine-line"></span> Выездная химчистка</p>
+          <h1 id="hero-title">Химчистка<br><em>мягкой мебели</em></h1>
+          <p class="hero-intro">Соберите заказ по предметам. Калькулятор учтёт минимальную стоимость выезда и покажет, какие детали мастер уточнит по фото.</p>
+          <a href="#builder" class="button primary hero-cta">Рассчитать стоимость</a>
+          <div class="hero-min"><span>Минимальный выезд</span><strong>3 000 ₽</strong></div>
+        </div>
+        <div class="hero-art"><img src="assets/hero.webp" srcset="assets/hero-768.webp 768w, assets/hero.webp 1536w" sizes="(max-width:730px) 100vw, 53vw" fetchpriority="high" alt="Оливковый диван с фактурной обивкой в светлой гостиной"></div>
+      </section>
+      <div class="builder wrap" id="builder">
+        <div class="config">
+          <section class="pane catalog" aria-labelledby="cat-title">
+            <div class="section-head"><p class="overline">Состав заказа</p><h2 id="cat-title">Выберите мебель</h2></div>
+            <div class="filters" id="categories" aria-label="Категории мебели"></div>
+            <ul class="products" id="products"></ul>
+            <details class="configuration" id="size-settings"><summary>Конструкция и размер мебели</summary>
+              <div class="options-grid">
+                <label class="form-label" id="seat-field">Посадочных мест в угловом или модульном диване<input type="number" id="seats" min="1" max="40" step="1" value="4"></label>
+                <label class="form-label" id="section-field">Секций в таком диване<input id="sections" type="number" min="1" max="40" step="1" value="2"></label>
+                <label class="form-label" id="sides-field">Стороны для чистки матраса<select id="sides"><option value="both">Обе стороны</option><option value="one">Одна сторона</option><option value="unknown">Уточнить с мастером</option></select></label>
+                <label class="form-label" id="cushion-field">Дополнительные съёмные подушки, шт.<input id="cushions" type="number" value="0" min="0" max="60" step="1"></label>
+              </div><p class="condition-help" id="size-help"></p>
+            </details>
+          </section>
+          <section class="pane conditions" aria-labelledby="condition-title">
+            <div class="section-head"><p class="overline">Условия чистки</p><h2 id="condition-title">Обивка и состояние</h2></div>
+            <label class="form-label" for="fabric">Материал основной мебели</label>
+            <select id="fabric"></select>
+            <fieldset class="checks"><legend>Что нужно учесть?</legend>
+              <label><input type="checkbox" value="stains">Застарелые пятна</label>
+              <label><input type="checkbox" value="pets">Следы животных</label>
+              <label><input type="checkbox" value="worn">Засаленные участки</label>
+              <label><input type="checkbox" value="fold">Чистка в разложенном виде</label>
+            </fieldset>
+            <div class="options-grid" id="stain-field" hidden><label class="form-label">На каком предмете пятна?<select id="stain-item"></select></label><label class="form-label">Число застарелых пятен<input id="stain-count" type="number" value="1" min="1" max="99" step="1"></label><p class="option-hint">Для дивана в прайсе указано от 300 ₽ за пятно. Другую мебель оценит специалист.</p></div>
+            <div class="options-grid" id="pet-field" hidden><label class="form-label">На какой мебели есть следы животных?<select id="pet-item"></select></label><p class="option-hint">Для дивана в прайсе указана надбавка от 30% за ферментную обработку следов мочи. Условия подтверждает мастер.</p></div>
+            <p id="condition-help" class="condition-help" aria-live="polite"></p>
+            <label for="order-comment" class="form-label extra-label">Другие особенности заказа <span>· по желанию</span></label>
+            <textarea id="order-comment" maxlength="450" rows="2" placeholder="Например, диван из велюра, а на кожаном кресле съёмные подушки." aria-describedby="comment-help"></textarea>
+            <p id="comment-help" class="option-hint">До 450 символов. Для демо достаточно описания мебели без контактных данных.</p>
+            <details class="configuration"><summary>Выезд мастера</summary><div class="options-grid"><label class="form-label">Территория выезда<select id="zone"><option value="city">В черте города</option><option value="outside">За городом</option></select></label><label class="form-label" id="distance-field" hidden>Расстояние от города, км<input type="number" id="distance" value="10" min="1" max="999" step="1"></label></div><p class="option-hint">Транспортные условия за городом менеджер согласует отдельно.</p></details>
+          </section>
+        </div>
+        <aside class="receipt" id="estimate" aria-labelledby="estimate-heading">
+          <p class="overline">Предварительный расчёт</p>
+          <h2 id="estimate-heading">Ваш заказ</h2>
+          <dl id="estimate-lines" class="bill"></dl>
+          <div class="sum-row"><div><span class="label-small">Ориентир до скидки</span><strong id="estimate-sum" aria-live="polite">3 200 ₽</strong></div></div>
+          <p class="receipt-note" id="estimate-note"></p>
+          <details id="estimate-flags" class="receipt-flags" hidden><summary id="flag-heading"></summary><ul id="flag-list"></ul></details>
+          <button id="create" class="button receipt-button" type="button">Создать демо-заявку</button>
+          <p class="private-note">Заявка появится в демонстрационном кабинете этого браузера. Имя и телефон не нужны.</p>
+          <a class="receipt-feedback" href="#feedback" data-attach-estimate>Запросить обратную связь</a>
+        </aside>
+      </div>
+      <a href="#estimate" class="mobile-estimate" id="mobile-estimate" hidden><span>Ваш расчёт</span><b id="mobile-sum">3 200 ₽</b></a>
+    </div>
+
+    <div class="wrap manager" id="view-manager" hidden>
+      <div class="manager-head"><div><p class="overline"><span class="fine-line"></span> Рабочее место</p><h1>Кабинет <em>менеджера</em></h1>
+        <p>Проверьте состав заказа, уточните сумму и отметьте этап работы.</p></div>
+        <a href="#builder" class="button outlined" id="back-calc">Открыть калькулятор</a>
+      </div>
+      <p class="storage-message" id="storage-msg" aria-live="polite"></p>
+      <div id="manager-empty" class="empty-state">
+        <div class="empty-art" aria-hidden="true"><span></span></div>
+        <h2>Пока нет заявок</h2><p>Соберите заказ в калькуляторе или откройте учебный пример с диваном и двумя стульями.</p>
+        <button type="button" id="create-example" class="button primary">Открыть пример заявки</button>
+      </div>
+      <div id="manager-work" class="desk" hidden>
+        <aside class="inbox">
+          <p class="overline">Очередь</p><h2>Заявки</h2>
+          <label for="filter-status" class="form-label">Этап работы</label>
+          <select id="filter-status"><option value="">Все этапы</option><option>Новая</option><option>В работе</option><option>Завершена</option></select>
+          <ul id="order-list" class="order-list"></ul>
+        </aside>
+        <section id="detail" class="detail" aria-labelledby="detail-title"></section>
+      </div>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><div><strong>Демо Романа</strong><p>Расценки для примера — «Кристальный мир», Саранск.</p></div><nav aria-label="Ссылки"><a href="#feedback">Пример обратной связи</a><a href="https://kristalny-mir.com/himchistka-myagkoy-mebeli" target="_blank" rel="noopener noreferrer">Прайс на мебель</a><a href="https://kristalny-mir.com/articles/skolko-stoit-himchistka-divana" target="_blank" rel="noopener noreferrer">Условия оценки</a></nav></div></footer>
+  <noscript><p class="wrap">Включите JavaScript, чтобы менять состав заказа и пользоваться демо-кабинетом.</p></noscript>
+  <script src="feedback.js" defer></script>
+</body></html>
